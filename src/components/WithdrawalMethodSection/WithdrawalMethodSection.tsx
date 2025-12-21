@@ -15,7 +15,7 @@ export const WithdrawalMethodSection: React.FC<WithdrawalMethodSectionProps> = (
       <Typography variant="h6" className="section-title">
         Способ вывода
       </Typography>
-      <Stack spacing={1.5}>
+      <Stack spacing={2}>
         <WithdrawalMethodSelector value={method} onChange={onMethodChange} />
         {selectedBank && (
           <BankCard

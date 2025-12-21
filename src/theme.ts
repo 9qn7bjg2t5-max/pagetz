@@ -53,9 +53,13 @@ const theme = createTheme({
           "&.bank-card": {
             cursor: "pointer",
             padding: `${spacing.cardPadding * 8}px`,
+            boxShadow: "none",
+            border: "none",
           },
           "&.bank-card-default": {
             padding: `${spacing.cardPadding * 8}px`,
+            boxShadow: "none",
+            border: "none",
           },
           "&.amount-card": {
             border: `1px solid ${colors.border.default}`,

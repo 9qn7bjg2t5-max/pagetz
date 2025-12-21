@@ -1,14 +1,25 @@
 import { ProgressBarData } from "../../model/types";
 
+export interface AmountFieldConfig {
+  id: string;
+  label: string;
+  currency: string;
+  amount: string;
+  selected?: boolean;
+  onDecrease?: () => void;
+  onIncrease?: () => void;
+}
+
+export interface ProgressConfig {
+  bars?: ProgressBarData[];
+  labels?: string[];
+}
+
+export interface AmountsSectionConfig {
+  fields: AmountFieldConfig[];
+  progress?: ProgressConfig;
+}
+
 export interface AmountsSectionProps {
-  giveAmount: string;
-  receiveAmount: string;
-  giveCurrency: string;
-  receiveCurrency: string;
-  giveSelected?: boolean;
-  onGiveDecrease?: () => void;
-  onGiveIncrease?: () => void;
-  onReceiveDecrease?: () => void;
-  onReceiveIncrease?: () => void;
-  progressBars?: ProgressBarData[];
+  config: AmountsSectionConfig;
 }

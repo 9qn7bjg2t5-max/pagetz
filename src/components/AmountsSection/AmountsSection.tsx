@@ -4,58 +4,53 @@ import { AmountCard } from "../AmountCard";
 import { ProgressRow } from "../ProgressRow";
 import { AmountsSectionProps } from "./types";
 
-export const AmountsSection: React.FC<AmountsSectionProps> = ({
-  giveAmount,
-  receiveAmount,
-  giveCurrency,
-  receiveCurrency,
-  giveSelected = false,
-  onGiveDecrease,
-  onGiveIncrease,
-  onReceiveDecrease,
-  onReceiveIncrease,
-  progressBars,
-}) => {
+export const AmountsSection: React.FC<AmountsSectionProps> = ({ config }) => {
+  const { fields, progress } = config;
+
   return (
     <Box>
       <Typography variant="h6" className="section-title">
         Объемы
       </Typography>
       <Stack direction="row" alignItems="baseline" spacing={2} className="amounts-section-labels">
-        <Typography variant="caption" color="text.secondary" className="flex-1">
-          Отдаете (лот 1000)
-        </Typography>
-        <Typography variant="caption" color="text.secondary" className="flex-1">
-          Получаете (лот 1000)
-        </Typography>
+        {fields.map((field) => (
+          <Typography key={field.id} variant="caption" color="text.secondary" className="flex-1">
+            {field.label}
+          </Typography>
+        ))}
       </Stack>
-      <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5} className="amounts-section-cards">
-        <AmountCard
-          title={giveCurrency}
-          currency=""
-          amount={giveAmount}
-          selected={giveSelected}
-          onDecrease={onGiveDecrease}
-          onIncrease={onGiveIncrease}
-        />
-        <AmountCard
-          title={receiveCurrency}
-          currency=""
-          amount={receiveAmount}
-          onDecrease={onReceiveDecrease}
-          onIncrease={onReceiveIncrease}
-        />
+      <Stack
+        direction={{ xs: "column", sm: "row" }}
+        spacing={1.5}
+        className="amounts-section-cards"
+      >
+        {fields.map((field) => (
+          <Box key={field.id} className="flex-1">
+            <AmountCard
+              title={field.currency}
+              currency=""
+              amount={field.amount}
+              selected={field.selected}
+              onDecrease={field.onDecrease}
+              onIncrease={field.onIncrease}
+            />
+          </Box>
+        ))}
       </Stack>
-      <Stack spacing={0.5}>
-        <ProgressRow bars={progressBars} />
-        <Stack direction="row" justifyContent="space-between">
-          <Typography variant="caption">min</Typography>
-          <Typography variant="caption">50%</Typography>
-          <Typography variant="caption">75%</Typography>
-          <Typography variant="caption">max</Typography>
+      {progress && (
+        <Stack spacing={0.5}>
+          <ProgressRow bars={progress.bars} />
+          {progress.labels && progress.labels.length > 0 && (
+            <Stack direction="row" justifyContent="space-between">
+              {progress.labels.map((label, index) => (
+                <Typography key={index} variant="caption">
+                  {label}
+                </Typography>
+              ))}
+            </Stack>
+          )}
         </Stack>
-      </Stack>
+      )}
     </Box>
   );
 };
-

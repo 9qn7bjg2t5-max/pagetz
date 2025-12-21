@@ -60,15 +60,35 @@ function App() {
         />
 
         <AmountsSection
-          giveAmount="1 300.00000"
-          receiveAmount="1 200.00"
-          giveCurrency="Ethereum, ETH"
-          receiveCurrency="Рубль, RUR"
-          giveSelected
-          onGiveDecrease={handleGiveDecrease}
-          onGiveIncrease={handleGiveIncrease}
-          onReceiveDecrease={handleReceiveDecrease}
-          onReceiveIncrease={handleReceiveIncrease}
+          config={{
+            fields: [
+              {
+                id: "give",
+                label: "Отдаете (лот 1000)",
+                currency: "Ethereum, ETH",
+                amount: "1 300.00000",
+                onDecrease: handleGiveDecrease,
+                onIncrease: handleGiveIncrease,
+              },
+              {
+                id: "receive",
+                label: "Получаете (лот 1000)",
+                currency: "Рубль, RUR",
+                amount: "1 200.00",
+                onDecrease: handleReceiveDecrease,
+                onIncrease: handleReceiveIncrease,
+              },
+            ],
+            progress: {
+              bars: [
+                { value: 100, color: "#0c0c0d" },
+                { value: 100, color: "#161616" },
+                { value: 0, color: "#ededf0" },
+                { value: 0, color: "#ededf0" },
+              ],
+              labels: ["min", "50%", "75%", "max"],
+            },
+          }}
         />
 
         <RequisitesSection
