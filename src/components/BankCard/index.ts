@@ -1,0 +1,2 @@
+export { BankCard } from "./BankCard";
+
