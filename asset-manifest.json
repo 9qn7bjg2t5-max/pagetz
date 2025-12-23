@@ -1,0 +1,27 @@
+{
+  "files": {
+    "main.css": "/static/css/main.14c32efd.css",
+    "main.js": "/static/js/main.b3f03524.js",
+    "static/js/240.502cc7d8.chunk.js": "/static/js/240.502cc7d8.chunk.js",
+    "static/media/SFProText-Heavy.ttf": "/static/media/SFProText-Heavy.a6d0a7c7709218b4a46c.ttf",
+    "static/media/SFProText-Bold.ttf": "/static/media/SFProText-Bold.9dae2991f4fb30a5f7e0.ttf",
+    "static/media/SFProText-Light.ttf": "/static/media/SFProText-Light.8313687aaf8ec01d6b8f.ttf",
+    "static/media/SFProText-Semibold.ttf": "/static/media/SFProText-Semibold.fee27977166efaac0a2a.ttf",
+    "static/media/SFProText-Medium.ttf": "/static/media/SFProText-Medium.fc3c323b3b2bb1c643ee.ttf",
+    "static/media/SFProText-Regular.ttf": "/static/media/SFProText-Regular.90da7ab18293ca42e335.ttf",
+    "static/media/SFProText-HeavyItalic.ttf": "/static/media/SFProText-HeavyItalic.a06a9a25f12f473e1935.ttf",
+    "static/media/SFProText-BoldItalic.ttf": "/static/media/SFProText-BoldItalic.a81aaee6cdeff30a6262.ttf",
+    "static/media/SFProText-SemiboldItalic.ttf": "/static/media/SFProText-SemiboldItalic.99e18203648f3c465019.ttf",
+    "static/media/SFProText-MediumItalic.ttf": "/static/media/SFProText-MediumItalic.9e99e6224cbfb6c6456f.ttf",
+    "static/media/SFProText-LightItalic.ttf": "/static/media/SFProText-LightItalic.280ee7afd20700baf110.ttf",
+    "static/media/SFProText-RegularItalic.ttf": "/static/media/SFProText-RegularItalic.192e8e6456dc42a2d041.ttf",
+    "index.html": "/index.html",
+    "main.14c32efd.css.map": "/static/css/main.14c32efd.css.map",
+    "main.b3f03524.js.map": "/static/js/main.b3f03524.js.map",
+    "240.502cc7d8.chunk.js.map": "/static/js/240.502cc7d8.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.14c32efd.css",
+    "static/js/main.b3f03524.js"
+  ]
+}
