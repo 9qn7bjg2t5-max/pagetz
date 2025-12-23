@@ -1,11 +1,5 @@
 import React from "react";
-import {
-  Card,
-  FormControl,
-  FormControlLabel,
-  Radio,
-  RadioGroup,
-} from "@mui/material";
+import { Card, FormControl, FormControlLabel, Radio, RadioGroup } from "@mui/material";
 import { RequisiteTypeSelectorProps } from "./types";
 
 export const RequisiteTypeSelector: React.FC<RequisiteTypeSelectorProps> = ({
@@ -19,25 +13,11 @@ export const RequisiteTypeSelector: React.FC<RequisiteTypeSelectorProps> = ({
   return (
     <Card className="requisite-type-selector">
       <FormControl component="fieldset" fullWidth>
-        <RadioGroup
-          row
-          value={value}
-          onChange={handleChange}
-          aria-label="Тип реквизитов"
-        >
-          <FormControlLabel
-            value="card"
-            control={<Radio />}
-            label="Номер карты"
-          />
-          <FormControlLabel
-            value="contract"
-            control={<Radio />}
-            label="Номер договора"
-          />
+        <RadioGroup row value={value} onChange={handleChange} aria-label="Тип реквизитов">
+          <FormControlLabel value="card" control={<Radio />} label="Номер карты" />
+          <FormControlLabel value="contract" control={<Radio />} label="Номер договора" />
         </RadioGroup>
       </FormControl>
     </Card>
   );
 };
-

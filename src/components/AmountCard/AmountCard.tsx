@@ -14,7 +14,7 @@ export const AmountCard: React.FC<AmountCardProps> = ({
   return (
     <Card className={`amount-card ${selected ? "selected" : ""}`}>
       <Stack spacing={1}>
-        <Stack direction="row" alignItems="baseline" justifyContent="space-between" spacing={1}>
+        <Stack direction="row" alignItems="center" justifyContent="center" spacing={1}>
           <Typography variant="caption" color="text.secondary">
             {title}
           </Typography>
@@ -26,7 +26,7 @@ export const AmountCard: React.FC<AmountCardProps> = ({
         </Stack>
         <Stack direction="row" alignItems="center" spacing={1}>
           <IconButton size="small" aria-label="minus" onClick={onDecrease} disabled={!onDecrease}>
-            <RemoveRounded fontSize="small" />
+            <RemoveRounded fontSize="small" sx={{ color: "rgba(0, 0, 0, 1)" }} />
           </IconButton>
           <Typography variant="h5" component="div" className="flex-grow">
             {amount}

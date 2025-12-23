@@ -4,6 +4,7 @@ import { WithdrawalMethodSection } from "./components/WithdrawalMethodSection";
 import { AmountsSection } from "./components/AmountsSection";
 import { RequisitesSection } from "./components/RequisitesSection";
 import { WithdrawalMethod, RequisiteType } from "./model/types";
+import { colors } from "./styles/variables";
 import "./App.css";
 
 function App() {
@@ -81,10 +82,10 @@ function App() {
             ],
             progress: {
               bars: [
-                { value: 100, color: "#0c0c0d" },
-                { value: 100, color: "#161616" },
-                { value: 0, color: "#ededf0" },
-                { value: 0, color: "#ededf0" },
+                { value: 100, color: colors.progress.barDark1 },
+                { value: 100, color: colors.progress.barDark2 },
+                { value: 0, color: colors.background.progress },
+                { value: 0, color: colors.background.progress },
               ],
               labels: ["min", "50%", "75%", "max"],
             },

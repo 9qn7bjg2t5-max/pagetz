@@ -13,8 +13,13 @@ export const AmountsSection: React.FC<AmountsSectionProps> = ({ config }) => {
         Объемы
       </Typography>
       <Stack direction="row" alignItems="baseline" spacing={2} className="amounts-section-labels">
-        {fields.map((field) => (
-          <Typography key={field.id} variant="caption" color="text.secondary" className="flex-1">
+        {fields.map((field, index) => (
+          <Typography
+            key={field.id}
+            variant="caption"
+            color="text.secondary"
+            className={`flex-1 ${index === 0 ? "label-left" : "label-right"}`}
+          >
             {field.label}
           </Typography>
         ))}
@@ -41,11 +46,11 @@ export const AmountsSection: React.FC<AmountsSectionProps> = ({ config }) => {
         <Stack spacing={0.5}>
           <ProgressRow bars={progress.bars} />
           {progress.labels && progress.labels.length > 0 && (
-            <Stack direction="row" justifyContent="space-between">
+            <Stack direction="row" spacing={1}>
               {progress.labels.map((label, index) => (
-                <Typography key={index} variant="caption">
-                  {label}
-                </Typography>
+                <Box key={index} sx={{ flex: 1, display: "flex", justifyContent: "center" }}>
+                  <Typography variant="caption">{label}</Typography>
+                </Box>
               ))}
             </Stack>
           )}

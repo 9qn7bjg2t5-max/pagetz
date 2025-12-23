@@ -97,5 +97,5 @@ export const typography = {
 export const sizes = {
   avatar: 44,
   iconFont: 20,
-  progressHeight: 6,
+  progressHeight: 10,
 } as const;

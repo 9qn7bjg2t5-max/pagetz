@@ -1,5 +1,5 @@
 import React from "react";
-import { TextField, InputAdornment, IconButton } from "@mui/material";
+import { Card, Typography, IconButton, Stack } from "@mui/material";
 import { EditOutlined } from "@mui/icons-material";
 import { DetailFieldProps } from "./types";
 
@@ -7,26 +7,43 @@ export const DetailField: React.FC<DetailFieldProps> = ({
   label,
   value = "",
   onChange,
+  emptyLabelColor,
 }) => {
-  const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    onChange?.(event.target.value);
-  };
+  const displayText = value || label;
+  const isEmpty = !value;
 
   return (
-    <TextField
-      placeholder={label}
-      value={value}
-      onChange={handleChange}
-      InputProps={{
-        endAdornment: (
-          <InputAdornment position="end">
-            <IconButton size="small" aria-label={`${label} edit`}>
-              <EditOutlined fontSize="small" />
-            </IconButton>
-          </InputAdornment>
-        ),
+    <Card
+      sx={{
+        backgroundColor: "var(--color-background-paper)",
+        borderRadius: "8px",
+        padding: "14px",
+        boxShadow: "none",
       }}
-    />
+    >
+      <Stack direction="row" alignItems="center" justifyContent="space-between">
+        <Typography
+          variant="body1"
+          sx={{
+            color: isEmpty
+              ? emptyLabelColor || "var(--color-text-secondary)"
+              : "var(--color-text-primary)",
+            flex: 1,
+          }}
+        >
+          {displayText}
+        </Typography>
+        <IconButton
+          size="small"
+          aria-label={`${label} edit`}
+          sx={{
+            marginLeft: 1,
+            padding: "4px",
+          }}
+        >
+          <EditOutlined fontSize="small" />
+        </IconButton>
+      </Stack>
+    </Card>
   );
 };
-

@@ -64,12 +64,16 @@ const theme = createTheme({
           "&.amount-card": {
             border: `1px solid ${colors.border.default}`,
             padding: `${spacing.cardPadding * 8}px`,
+            boxShadow: "none",
             "&.selected": {
               border: `1.5px solid ${colors.border.selected}`,
             },
           },
           "&.requisite-type-selector": {
-            padding: "10px",
+            padding: "14px",
+            borderRadius: "8px",
+            boxShadow: "none",
+            borderColor: "var(--color-border-input)",
           },
         },
       },
@@ -114,13 +118,30 @@ const theme = createTheme({
         fullWidth: true,
       },
     },
+    MuiFormControl: {
+      styleOverrides: {
+        root: {
+          borderStyle: "none",
+          borderWidth: "0px",
+          borderColor: "rgba(0, 0, 0, 0)",
+          borderImage: "none",
+        },
+      },
+    },
     MuiOutlinedInput: {
       styleOverrides: {
         root: {
-          backgroundColor: colors.background.input,
-          borderRadius: borderRadius.base,
+          backgroundColor: "var(--color-background-paper)",
+          background: "unset",
+          borderRadius: "8px",
+          borderStyle: "solid",
+          borderWidth: "1px",
+          borderColor: "var(--color-border-input)",
+          borderImage: "none",
           "& .MuiOutlinedInput-notchedOutline": {
-            borderColor: colors.border.input,
+            borderColor: "var(--color-border-input)",
+            borderStyle: "solid",
+            borderWidth: "1px",
           },
           "&:hover .MuiOutlinedInput-notchedOutline": {
             borderColor: colors.border.inputHover,
@@ -144,11 +165,19 @@ const theme = createTheme({
         h5: {
           "&.flex-grow": {
             flexGrow: 1,
+            textAlign: "center",
           },
         },
         caption: {
           "&.flex-1": {
             flex: 1,
+          },
+          "&.label-left": {
+            textAlign: "left",
+          },
+          "&.label-right": {
+            textAlign: "right",
+            fontSize: "14px",
           },
         },
       },
@@ -165,6 +194,7 @@ const theme = createTheme({
       styleOverrides: {
         root: {
           color: colors.checkbox.default,
+          marginLeft: 0,
           "&.Mui-checked": {
             color: colors.secondaryLight,
           },
@@ -185,9 +215,13 @@ const theme = createTheme({
       styleOverrides: {
         root: {
           border: `1px solid ${colors.border.iconButton}`,
-          backgroundColor: colors.background.iconButton,
+          backgroundColor: "var(--color-background-default)",
           "&:hover": {
             backgroundColor: colors.background.iconButtonHover,
+          },
+          "&.MuiIconButton-sizeSmall": {
+            backgroundColor: "unset",
+            background: "unset",
           },
         },
       },
@@ -197,7 +231,8 @@ const theme = createTheme({
         root: {
           height: sizes.progressHeight,
           borderRadius: borderRadius.progress,
-          backgroundColor: colors.background.progress,
+          backgroundColor: "var(--color-primary-inverse)",
+          color: "var(--color-primary-inverse)",
           flex: 1,
         },
         bar: {
@@ -232,7 +267,7 @@ const theme = createTheme({
             marginBottom: "8px",
           },
           "&.amounts-section-cards": {
-            marginBottom: "12px",
+            marginBottom: "16px",
           },
         },
       },
