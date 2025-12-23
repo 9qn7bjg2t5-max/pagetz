@@ -113,35 +113,6 @@ src/
 - Прогресс-бар с настраиваемыми сегментами
 - Метки прогресс-бара (min, 50%, 75%, max)
 
-**Пример использования:**
-
-```typescript
-<AmountsSection
-  config={{
-    fields: [
-      {
-        id: "give",
-        label: "Отдаете (лот 1000)",
-        currency: "Ethereum, ETH",
-        amount: "1 300.00000",
-        selected: true,
-        onDecrease: handleDecrease,
-        onIncrease: handleIncrease,
-      },
-      // ...
-    ],
-    progress: {
-      bars: [
-        { value: 100, color: "#0c0c0d" },
-        { value: 50, color: "#161616" },
-        // ...
-      ],
-      labels: ["min", "50%", "75%", "max"],
-    },
-  }}
-/>
-```
-
 ### RequisitesSection
 
 Секция ввода реквизитов:
